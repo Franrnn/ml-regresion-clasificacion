@@ -4,6 +4,19 @@ Trabajo práctico de la materia **Aprendizaje Automático 1** de la Tecnicatura 
 
 **Objetivo:** predecir el valor mediano de las viviendas de cada barrio de Boston (`MEDV`, en miles de dólares) a partir de 13 características del barrio, usando regresión lineal múltiple, descenso del gradiente y modelos regularizados (Ridge, Lasso, ElasticNet).
 
+## Resultados
+
+Modelo elegido: **ElasticNet con alpha elegido por validación cruzada** (alpha 0,093, l1_ratio 0,1).
+
+| | Train | Test | Test sin las 7 filas de ruido |
+|---|---|---|---|
+| RMSE (miles de USD) | 5,55 | 6,95 | **4,79** |
+| R² | 0,65 | 0,42 | **0,68** |
+
+El dataset trae 50 filas agregadas con valores al azar, que concentran todos los faltantes. A test le tocaron 7 de ellas y ningún modelo las puede predecir, por eso el R² de test completo baja a 0,42. Sobre barrios reales el modelo explica el 68% de la variación del precio, y no hay sobreajuste. El detalle está en las secciones 16 y 17 del notebook.
+
+![Valor real vs predicho en test](../assets/tp1_real_vs_predicho.png)
+
 ## Integrantes
 
 - Franco Esparza
